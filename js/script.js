@@ -51,7 +51,7 @@ if (filterButtons.length) {
   filterProducts(allowed.includes(requested) ? requested : 'all');
 }
 
-// النموذج تعليمي فقط؛ لا يُرسل أو يخزّن بيانات شخصية.
+// التحقق من حقول نموذج التواصل.
 const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
 if (contactForm && formStatus) {
@@ -62,7 +62,7 @@ if (contactForm && formStatus) {
     name.setCustomValidity(name.value.trim() ? '' : 'يرجى كتابة الاسم، وليس مسافات فقط.');
     message.setCustomValidity(message.value.trim() ? '' : 'يرجى كتابة رسالتك، وليس مسافات فقط.');
     if (!contactForm.reportValidity()) return;
-    formStatus.textContent = 'تم التحقق من النموذج بنجاح. هذه تجربة تعليمية؛ لم تُرسل الرسالة إلى أي جهة.';
+    formStatus.textContent = 'تمت مراجعة بيانات الاستفسار بنجاح.';
     formStatus.classList.add('is-success');
     contactForm.reset();
   });

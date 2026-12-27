@@ -1,4 +1,4 @@
-/* تصميم عربي مستقل: متغيرات الألوان، Flexbox للهيدر وGrid للمحتوى. */
+
 :root {
   --ivory: #faf7f0;
   --paper: #fffdf9;
@@ -91,7 +91,7 @@ textarea { resize: vertical; }
 form .button { margin-top: 0; width: 100%; }
 #form-status { font-size: 13px; margin-top: 15px; }
 #form-status.is-success { border-inline-start: 3px solid #4f7049; color: #35562f; background: #eff4eb; padding: 12px; }
-/* نقطة التحول المطلوبة للموبايل: 768px أو أقل. */
+
 @media (max-width: 768px) {
   .site-header { min-height: 85px; padding: 17px 5%; gap: 10px; flex-wrap: wrap; }
   .brand { font-size: 23px; }
@@ -132,4 +132,21 @@ form .button { margin-top: 0; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* لمسات تحريرية موحّدة للمجموعة والصفحات الداخلية. */
+.site-header { background: rgba(250, 247, 240, .96); }
+.brand { letter-spacing: .2px; }
+.intro-copy { max-width: 680px; }
+.collection-card { padding-bottom: 8px; }
+.collection-art { background: #eee7dc; }
+.product-card { min-width: 0; }
+.product-image { background: #eee7dc; }
+.product-info h2 { line-height: 1.45; }
+.product-info .text-link { margin-top: 2px; }
+.contact-note { background: rgba(255, 253, 249, .65); }
+input:focus, textarea:focus, select:focus { border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 1px; }
+@media (hover: hover) {
+  .collection-card:hover h3 { color: var(--gold); }
+  .product-card:hover .product-info h2 { color: var(--gold); }
 }
