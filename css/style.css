@@ -1,4 +1,4 @@
-
+/* تصميم عربي مستقل: متغيرات الألوان، Flexbox للهيدر وGrid للمحتوى. */
 :root {
   --ivory: #faf7f0;
   --paper: #fffdf9;
@@ -7,6 +7,8 @@
   --ink: #302b24;
   --muted: #746c60;
   --line: #e4dccd;
+  --surface: #f1ece2;
+  --button-text: #fffdf9;
   --serif: Georgia, 'Times New Roman', serif;
 }
 * { box-sizing: border-box; }
@@ -34,11 +36,11 @@ nav a:hover, nav a[aria-current='page'] { color: var(--gold); border-color: var(
 .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: .7px; margin-bottom: 18px; }
 h1 { font-family: var(--serif); font-size: clamp(36px, 4.6vw, 66px); line-height: 1.55; }
 .intro-copy > p:not(.eyebrow) { color: var(--muted); max-width: 380px; margin-top: 23px; font-size: 15px; }
-.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); padding: 13px 25px; font-size: 14px; margin-top: 30px; min-height: 50px; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; color: var(--button-text); background: var(--ink); border: 1px solid var(--ink); padding: 13px 25px; font-size: 14px; margin-top: 30px; min-height: 50px; }
 .button:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
 .intro-visual { position: relative; overflow: hidden; }
 .intro-visual img { width: 100%; height: 100%; max-height: 720px; }
-.visual-caption { position: absolute; bottom: 30px; inset-inline-start: 30px; color: var(--ink); background: rgba(250,247,240,.85); padding: 9px 20px; font-size: 12px; }
+.visual-caption { position: absolute; bottom: 30px; inset-inline-start: 30px; color: #302b24; background: rgba(250,247,240,.9); padding: 9px 20px; font-size: 12px; }
 .section-wrap { max-width: 1280px; margin-inline: auto; padding: 75px 6%; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 32px; }
 h2 { font-family: var(--serif); font-size: 30px; }
@@ -53,7 +55,7 @@ h2 { font-family: var(--serif); font-size: 30px; }
 .story { text-align: center; border-top: 1px solid var(--line); }
 .story h2 { font-size: 38px; }
 .story > p:not(.eyebrow) { max-width: 620px; margin: 20px auto 25px; color: var(--muted); font-size: 15px; }
-.site-footer { border-top: 1px solid var(--line); text-align: center; padding: 35px 6%; background: #f1ece2; }
+.site-footer { border-top: 1px solid var(--line); text-align: center; padding: 35px 6%; background: var(--surface); }
 .site-footer .brand { display: inline-block; font-size: 24px; margin-bottom: 12px; }
 .site-footer p { color: var(--muted); font-size: 11px; margin-top: 5px; }
 .page-heading { text-align: center; padding: 68px 6% 45px; border-bottom: 1px solid var(--line); }
@@ -64,7 +66,7 @@ h2 { font-family: var(--serif); font-size: 30px; }
 .filters { display: flex; gap: 10px; flex-wrap: wrap; }
 .filter-button { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 7px 19px; font-size: 13px; }
 .filter-button:hover { border-color: var(--gold); color: var(--gold); }
-.filter-button.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filter-button.is-active { background: var(--ink); border-color: var(--ink); color: var(--button-text); }
 #product-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 26px; }
 .product-image { overflow: hidden; background: #f0e9dd; }
@@ -91,7 +93,7 @@ textarea { resize: vertical; }
 form .button { margin-top: 0; width: 100%; }
 #form-status { font-size: 13px; margin-top: 15px; }
 #form-status.is-success { border-inline-start: 3px solid #4f7049; color: #35562f; background: #eff4eb; padding: 12px; }
-
+/* تنسيق متجاوب للشاشات الصغيرة. */
 @media (max-width: 768px) {
   .site-header { min-height: 85px; padding: 17px 5%; gap: 10px; flex-wrap: wrap; }
   .brand { font-size: 23px; }
@@ -134,19 +136,29 @@ form .button { margin-top: 0; width: 100%; }
   *, *::before, *::after { transition: none !important; }
 }
 
-/* لمسات تحريرية موحّدة للمجموعة والصفحات الداخلية. */
-.site-header { background: rgba(250, 247, 240, .96); }
-.brand { letter-spacing: .2px; }
-.intro-copy { max-width: 680px; }
-.collection-card { padding-bottom: 8px; }
-.collection-art { background: #eee7dc; }
-.product-card { min-width: 0; }
-.product-image { background: #eee7dc; }
-.product-info h2 { line-height: 1.45; }
-.product-info .text-link { margin-top: 2px; }
-.contact-note { background: rgba(255, 253, 249, .65); }
-input:focus, textarea:focus, select:focus { border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 1px; }
-@media (hover: hover) {
-  .collection-card:hover h3 { color: var(--gold); }
-  .product-card:hover .product-info h2 { color: var(--gold); }
-}
+/* ثيمات عصرية: جميع الألوان عبر متغيرات CSS، بدون inline styles. */
+:root[data-theme="midnight"] { --ivory: #171c20; --paper: #20272c; --ink: #f4e9d5; --muted: #bdb5a8; --gold: #dfba79; --gold-light: #766342; --line: #3a4246; --surface: #111719; --button-text: #171c20; color-scheme: dark; }
+:root[data-theme="sage"] { --ivory: #f0f3ed; --paper: #fafcf7; --ink: #253d34; --muted: #596b60; --gold: #69703b; --gold-light: #aab18b; --line: #d4ddce; --surface: #e4ebdf; --button-text: #fafcf7; color-scheme: light; }
+:root[data-theme="ivory"] { color-scheme: light; }
+body, .site-header, .site-footer, form { transition: background-color .3s ease, color .3s ease; }
+.site-header { min-height: 92px; }
+.appearance-bar { display: flex; align-items: center; justify-content: center; gap: 24px; border-bottom: 1px solid var(--line); padding: 11px 6%; background: var(--paper); }
+.appearance-label { font-size: 12px; color: var(--muted); }
+.theme-options { display: flex; gap: 7px; }
+.theme-options button, [data-view] { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 24px; color: var(--muted); background: transparent; padding: 8px 15px; font-size: 12px; min-height: 40px; }
+.theme-options button:hover, [data-view]:hover { border-color: var(--gold); color: var(--gold); }
+.theme-options button[aria-pressed="true"], [data-view][aria-pressed="true"] { border-color: var(--ink); color: var(--button-text); background: var(--ink); }
+.swatch { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 1px solid #a79c89; }
+.swatch-ivory { background: #faf7f0; }.swatch-midnight { background: #171c20; }.swatch-sage { background: #9eaf8d; }
+.button { border-radius: 50px; box-shadow: 0 6px 20px #00000012; }
+.button span { transition: transform .25s ease; }.button:hover span { transform: translateX(-5px); }
+.filter-button { border-radius: 25px; min-height: 42px; }
+.product-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: box-shadow .3s ease, transform .3s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px #00000010; }
+.product-info { padding: 20px; }.collection-art { border-radius: 16px; }
+form, .contact-note, .contact-image { border-radius: 18px; }input, textarea, select { border-radius: 10px; }
+.view-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }.view-toolbar p { font-size: 13px; color: var(--muted); }.view-toolbar > div { display: flex; gap: 8px; }
+.product-grid.is-list { grid-template-columns: 1fr; gap: 20px; }.product-grid.is-list .product-card { display: grid; grid-template-columns: 220px 1fr; align-items: center; }.product-grid.is-list .product-info { padding: 28px; }.product-grid.is-list .product-image img { aspect-ratio: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 768px) { .appearance-bar { flex-wrap: wrap; gap: 8px 18px; padding: 12px 5%; }.theme-options button { padding: 7px 12px; }.view-toolbar { align-items: start; flex-direction: column; }.product-grid.is-list .product-card { grid-template-columns: 115px minmax(0, 1fr); }.product-grid.is-list .product-info { padding: 13px; }.product-grid.is-list .product-image img { height: 100%; min-height: 165px; }.product-grid.is-list h2 { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { body, .site-header, .site-footer, form, .product-card, .button span { transition: none; } }
