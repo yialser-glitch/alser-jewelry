@@ -44,7 +44,7 @@ function updateCatalog() {
     if (visible) count += 1;
   });
   if (productCount) {
-    productCount.textContent = count === 1 ? 'قطعة واحدة' : count === 2 ? 'قطعتان' : `${count} قطع في المجموعة`;
+    productCount.textContent = count === 1 ? 'قطعة واحدة' : count === 2 ? 'قطعتان' : count <= 10 ? `${count} قطع في المجموعة` : `${count} قطعة في المجموعة`;
   }
   if (emptyCatalog) emptyCatalog.hidden = count > 0;
 }

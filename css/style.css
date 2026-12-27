@@ -164,7 +164,7 @@ form, .contact-note, .contact-image { border-radius: 18px; }input, textarea, sel
 @media (prefers-reduced-motion: reduce) { body, .site-header, .site-footer, form, .product-card, .button span { transition: none; } }
 
 /* تجربة كتالوج موسّعة وبطاقات استكشاف سريعة. */
-.collection-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .product-image { position: relative; }
 .product-image img { aspect-ratio: 4 / 5; }
 .product-action { position: absolute; bottom: 14px; width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(255,253,249,.96); color: var(--gold); font-size: 22px; box-shadow: 0 5px 18px #00000012; }
