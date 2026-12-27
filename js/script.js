@@ -26,31 +26,78 @@ document.querySelectorAll('[data-year]').forEach((item) => {
   item.textContent = String(new Date().getFullYear());
 });
 
-// فلترة المنتجات، مع قبول التصنيفات المعروفة فقط من رابط الصفحة.
+// تصفية الكتالوج والبحث في الاسم والوصف والفئة.
 const filterButtons = document.querySelectorAll('[data-filter]');
-const productCards = document.querySelectorAll('[data-category]');
+const productCards = Array.from(document.querySelectorAll('[data-category]'));
 const productCount = document.querySelector('#product-count');
-function filterProducts(category) {
+const productSearch = document.querySelector('#product-search');
+const emptyCatalog = document.querySelector('.catalog-empty');
+let activeCategory = 'all';
+function updateCatalog() {
+  const query = productSearch ? productSearch.value.trim().toLocaleLowerCase('ar') : '';
   let count = 0;
   productCards.forEach((card) => {
-    const show = category === 'all' || card.dataset.category === category;
-    card.hidden = !show;
-    if (show) count += 1;
+    const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const searchable = `${card.dataset.name || ''} ${card.dataset.keywords || ''} ${card.textContent}`.toLocaleLowerCase('ar');
+    const visible = matchesCategory && (!query || searchable.includes(query));
+    card.hidden = !visible;
+    if (visible) count += 1;
   });
+  if (productCount) {
+    productCount.textContent = count === 1 ? 'قطعة واحدة' : count === 2 ? 'قطعتان' : `${count} قطع في المجموعة`;
+  }
+  if (emptyCatalog) emptyCatalog.hidden = count > 0;
+}
+function setCategory(category) {
+  activeCategory = category;
   filterButtons.forEach((button) => {
     const selected = button.dataset.filter === category;
     button.setAttribute('aria-pressed', String(selected));
     button.classList.toggle('is-active', selected);
   });
-  if (productCount) productCount.textContent = `${count} قطع في المجموعة`;
+  updateCatalog();
 }
-filterButtons.forEach((button) => button.addEventListener('click', () => filterProducts(button.dataset.filter)));
+filterButtons.forEach((button) => button.addEventListener('click', () => setCategory(button.dataset.filter)));
 if (filterButtons.length) {
   const requested = new URLSearchParams(window.location.search).get('category');
-  const allowed = ['all', 'rings', 'necklaces', 'bracelets', 'earrings'];
-  filterProducts(allowed.includes(requested) ? requested : 'all');
+  const allowed = Array.from(filterButtons, (button) => button.dataset.filter);
+  setCategory(allowed.includes(requested) ? requested : 'all');
 }
+if (productSearch) productSearch.addEventListener('input', updateCatalog);
 
+// أدوات بطاقة القطعة: المفضلة والتفاصيل السريعة.
+const favoriteButtons = document.querySelectorAll('.favorite-toggle');
+favoriteButtons.forEach((button) => button.addEventListener('click', () => {
+  const saved = button.getAttribute('aria-pressed') === 'true';
+  button.setAttribute('aria-pressed', String(!saved));
+  button.textContent = saved ? '♡' : '♥';
+  button.classList.toggle('is-saved', !saved);
+  const productName = button.closest('.product-card')?.dataset.name || 'القطعة';
+  button.setAttribute('aria-label', saved ? `إزالة ${productName} من المفضلة` : `إضافة ${productName} إلى المفضلة`);
+}));
+const quickViewDialog = document.querySelector('#quick-view-dialog');
+document.querySelectorAll('[data-quick-view]').forEach((button) => button.addEventListener('click', () => {
+  const card = button.closest('.product-card');
+  if (!card || !quickViewDialog) return;
+  const image = card.querySelector('.product-image img');
+  quickViewDialog.querySelector('#quick-view-title').textContent = card.dataset.name;
+  quickViewDialog.querySelector('#quick-view-category').textContent = card.querySelector('.product-category')?.textContent || '';
+  quickViewDialog.querySelector('#quick-view-description').textContent = card.querySelector('.product-info > p:nth-of-type(2)')?.textContent || '';
+  const preview = quickViewDialog.querySelector('#quick-view-image');
+  preview.src = image.src;
+  preview.alt = image.alt;
+  quickViewDialog.querySelector('#quick-view-link').href = card.querySelector('.product-info > .text-link').href;
+  quickViewDialog.showModal();
+}));
+quickViewDialog?.querySelector('.dialog-close')?.addEventListener('click', () => quickViewDialog.close());
+quickViewDialog?.addEventListener('click', (event) => {
+  if (event.target === quickViewDialog) quickViewDialog.close();
+});
+
+// تعبئة اسم القطعة عند الوصول من الكتالوج.
+const requestedProduct = new URLSearchParams(window.location.search).get('product');
+const messageField = document.querySelector('#message');
+if (requestedProduct && messageField && !messageField.value) messageField.value = 'أرغب بالاستفسار عن ' + requestedProduct + '.';
 // التحقق من حقول الاستفسار.
 const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
